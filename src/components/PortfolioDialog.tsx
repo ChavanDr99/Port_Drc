@@ -6,6 +6,7 @@ interface PortfolioDialogProps {
   open: boolean;
   onClose: () => void;
   section: "education" | "experience" | "projects" | "skills" | null;
+  isLastSection?: boolean;
 }
 
 const sectionData = {
@@ -95,7 +96,7 @@ const sectionData = {
   }
 };
 
-export const PortfolioDialog = ({ open, onClose, section }: PortfolioDialogProps) => {
+export const PortfolioDialog = ({ open, onClose, section, isLastSection = false }: PortfolioDialogProps) => {
   if (!section) return null;
 
   const data = sectionData[section];
@@ -134,7 +135,7 @@ export const PortfolioDialog = ({ open, onClose, section }: PortfolioDialogProps
             onClick={onClose}
             className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8 py-6 text-lg shadow-[var(--shadow-pixel)] hover:shadow-[var(--shadow-glow)] transition-all"
           >
-            Continue Adventure →
+            {isLastSection ? "Complete Journey 🏁" : "Continue Adventure →"}
           </Button>
         </div>
       </DialogContent>

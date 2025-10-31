@@ -1,19 +1,14 @@
 import { useState, useEffect } from "react";
 import { ParallaxBackground } from "@/components/ParallaxBackground";
 import { AnimatedRunner } from "@/components/AnimatedRunner";
-import { Milestone } from "@/components/Milestone";
 import { PortfolioDialog } from "@/components/PortfolioDialog";
 import { StartScreen } from "@/components/StartScreen";
 import { GameHUD } from "@/components/GameHUD";
+import { MarioElements } from "@/components/MarioElements";
 
 type Section = "education" | "experience" | "projects" | "skills" | null;
 
-const milestones = [
-  { position: 400, section: "education" as Section, label: "Education" },
-  { position: 800, section: "experience" as Section, label: "Experience" },
-  { position: 1200, section: "projects" as Section, label: "Projects" },
-  { position: 1600, section: "skills" as Section, label: "Skills" },
-];
+const sections: Section[] = ["education", "experience", "projects", "skills"];
 
 const Index = () => {
   const [gameStarted, setGameStarted] = useState(false);
@@ -22,24 +17,28 @@ const Index = () => {
   const [currentMilestone, setCurrentMilestone] = useState(0);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [currentSection, setCurrentSection] = useState<Section>(null);
+  const [gameComplete, setGameComplete] = useState(false);
 
   useEffect(() => {
     if (!gameStarted || !isRunning) return;
 
-    const targetPosition = milestones[currentMilestone]?.position;
-    if (!targetPosition) return;
+    const runDuration = 2000; // 2 seconds
+    const startPosition = runnerPosition;
+    const endPosition = startPosition + 300;
+    const startTime = Date.now();
 
     const interval = setInterval(() => {
-      setRunnerPosition((prev) => {
-        if (prev >= targetPosition - 50) {
-          setIsRunning(false);
-          setDialogOpen(true);
-          setCurrentSection(milestones[currentMilestone].section);
-          clearInterval(interval);
-          return targetPosition - 50;
-        }
-        return prev + 3;
-      });
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / runDuration, 1);
+      
+      setRunnerPosition(startPosition + (endPosition - startPosition) * progress);
+
+      if (progress >= 1) {
+        setIsRunning(false);
+        setDialogOpen(true);
+        setCurrentSection(sections[currentMilestone]);
+        clearInterval(interval);
+      }
     }, 16);
 
     return () => clearInterval(interval);
@@ -47,6 +46,9 @@ const Index = () => {
 
   const handleStart = () => {
     setGameStarted(true);
+    setGameComplete(false);
+    setCurrentMilestone(0);
+    setRunnerPosition(100);
     setTimeout(() => {
       setIsRunning(true);
     }, 500);
@@ -56,12 +58,24 @@ const Index = () => {
     setDialogOpen(false);
     setCurrentSection(null);
 
-    if (currentMilestone < milestones.length - 1) {
+    if (currentMilestone < sections.length - 1) {
       setTimeout(() => {
         setCurrentMilestone((prev) => prev + 1);
         setIsRunning(true);
       }, 500);
+    } else {
+      setGameComplete(true);
     }
+  };
+
+  const handleRestart = () => {
+    setGameStarted(false);
+    setGameComplete(false);
+    setCurrentMilestone(0);
+    setRunnerPosition(100);
+    setIsRunning(false);
+    setDialogOpen(false);
+    setCurrentSection(null);
   };
 
   return (
@@ -69,19 +83,13 @@ const Index = () => {
       {!gameStarted && <StartScreen onStart={handleStart} />}
       
       {/* Game HUD */}
-      {gameStarted && <GameHUD currentMilestone={currentMilestone} />}
+      {gameStarted && !gameComplete && <GameHUD currentMilestone={currentMilestone} />}
 
-      {/* Milestones */}
-      {gameStarted && milestones.map((milestone, index) => (
-        <Milestone
-          key={index}
-          position={milestone.position}
-          label={milestone.label}
-        />
-      ))}
+      {/* Mario Elements - decorative only */}
+      {gameStarted && !gameComplete && <MarioElements />}
 
       {/* Runner */}
-      {gameStarted && (
+      {gameStarted && !gameComplete && (
         <AnimatedRunner isRunning={isRunning} position={runnerPosition} />
       )}
 
@@ -90,7 +98,32 @@ const Index = () => {
         open={dialogOpen}
         onClose={handleDialogClose}
         section={currentSection}
+        isLastSection={currentMilestone === sections.length - 1}
       />
+
+      {/* Game Complete Screen */}
+      {gameComplete && (
+        <div className="absolute inset-0 flex items-center justify-center z-50 bg-gradient-to-b from-[hsl(var(--game-sky-start))]/95 to-[hsl(var(--game-sky-end))]/95 backdrop-blur-sm">
+          <div className="text-center space-y-8 animate-bounce-in px-4">
+            <div className="space-y-4">
+              <h1 className="text-5xl sm:text-7xl font-bold text-primary pixel-font" style={{
+                textShadow: "4px 4px 0px hsl(var(--foreground) / 0.3)"
+              }}>
+                GAME COMPLETE!
+              </h1>
+              <p className="text-xl sm:text-2xl text-foreground">
+                Thanks for exploring my portfolio journey!
+              </p>
+            </div>
+            <button
+              onClick={handleRestart}
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8 py-6 text-xl rounded-lg shadow-[var(--shadow-pixel)] hover:shadow-[var(--shadow-glow)] transition-all hover:scale-105 border-4 border-foreground"
+            >
+              🔄 RESTART
+            </button>
+          </div>
+        </div>
+      )}
     </ParallaxBackground>
   );
 };

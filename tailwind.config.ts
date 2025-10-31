@@ -105,6 +105,10 @@ export default {
         "parallax-fast": {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-100%)" }
+        },
+        "spin-slow": {
+          "0%": { transform: "rotateY(0deg)" },
+          "100%": { transform: "rotateY(360deg)" }
         }
       },
       animation: {
@@ -115,7 +119,8 @@ export default {
         "slide-in": "slide-in 0.5s ease-out",
         "bounce-in": "bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
         "parallax-slow": "parallax-slow 60s linear infinite",
-        "parallax-fast": "parallax-fast 20s linear infinite"
+        "parallax-fast": "parallax-fast 20s linear infinite",
+        "spin-slow": "spin-slow 3s linear infinite"
       },
     },
   },

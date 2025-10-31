@@ -22,10 +22,10 @@ export const StartScreen = ({ onStart }: StartScreenProps) => {
 
         <div className="max-w-2xl mx-auto">
           <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 text-foreground">
-            Welcome to My Portfolio
+            Interactive Portfolio Experience
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-foreground/80">
-            Level up your team with a skilled developer ready for the next adventure!
+            Embark on a journey through my professional experience
           </p>
         </div>
 
