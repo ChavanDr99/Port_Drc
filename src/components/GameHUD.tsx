@@ -14,10 +14,10 @@ const sections = [
 export const GameHUD = ({ currentMilestone }: GameHUDProps) => {
   return (
     <div className="absolute top-4 left-1/2 -translate-x-1/2 z-40 animate-slide-in">
-      <div className="bg-card/95 backdrop-blur-sm border-4 border-foreground rounded-lg shadow-[var(--shadow-pixel)] px-4 py-2">
+      <div className="bg-gradient-to-r from-card/95 via-background/95 to-card/95 backdrop-blur-md border-4 border-primary/40 rounded-xl shadow-[var(--shadow-glow)] px-6 py-3">
         <div className="flex items-center gap-4">
-          <div className="pixel-font text-xs text-primary">LEVEL</div>
-          <div className="flex gap-2">
+          <div className="pixel-font text-lg text-destructive font-bold drop-shadow-lg">LEVEL</div>
+          <div className="flex gap-3">
             {sections.map((section, index) => {
               const Icon = section.icon;
               const isActive = index === currentMilestone;
@@ -31,24 +31,24 @@ export const GameHUD = ({ currentMilestone }: GameHUDProps) => {
                   }`}
                 >
                   <div
-                    className={`w-10 h-10 rounded-full border-2 flex items-center justify-center transition-all ${
+                    className={`w-12 h-12 rounded-full border-4 flex items-center justify-center transition-all shadow-lg ${
                       isCompleted
-                        ? "bg-primary border-primary"
+                        ? "bg-accent border-accent/70"
                         : isActive
-                        ? "bg-accent border-accent animate-pulse"
-                        : "bg-muted border-border"
+                        ? "bg-primary border-primary/70 animate-pulse shadow-[var(--shadow-glow)]"
+                        : "bg-muted/50 border-muted opacity-60"
                     }`}
                   >
                     <Icon
-                      className={`w-5 h-5 ${
+                      className={`w-6 h-6 ${
                         isCompleted || isActive
-                          ? "text-white"
+                          ? "text-white drop-shadow-lg"
                           : "text-muted-foreground"
                       }`}
                     />
                   </div>
                   {isActive && (
-                    <div className="text-[10px] font-bold text-foreground whitespace-nowrap">
+                    <div className="text-xs font-bold text-foreground whitespace-nowrap pixel-font">
                       {section.label}
                     </div>
                   )}

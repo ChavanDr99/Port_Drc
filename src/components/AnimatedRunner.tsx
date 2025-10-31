@@ -21,11 +21,12 @@ export const AnimatedRunner = ({ isRunning, position }: AnimatedRunnerProps) => 
 
   return (
     <div
-      className="absolute bottom-32 transition-all duration-300 ease-linear"
+      className="absolute bottom-32 transition-all duration-100 ease-out z-20"
       style={{
         left: `${position}px`,
         width: "80px",
         height: "80px",
+        filter: "drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.3))",
       }}
     >
       <div
@@ -35,6 +36,7 @@ export const AnimatedRunner = ({ isRunning, position }: AnimatedRunnerProps) => 
           backgroundSize: "500% 100%",
           backgroundPosition: `${frame * 20}% 0%`,
           imageRendering: "pixelated",
+          transform: isRunning ? "scaleX(1)" : "scaleX(1)",
         }}
       />
     </div>

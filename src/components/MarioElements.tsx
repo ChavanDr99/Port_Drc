@@ -1,10 +1,17 @@
-export const MarioElements = () => {
+interface MarioElementsProps {
+  backgroundOffset?: number;
+}
+
+export const MarioElements = ({ backgroundOffset = 0 }: MarioElementsProps) => {
   return (
-    <>
+    <div 
+      className="absolute inset-0 transition-transform duration-100"
+      style={{ transform: `translateX(-${backgroundOffset}px)` }}
+    >
       {/* Decorative Mario-themed elements scattered on the track */}
       
       {/* Question Blocks */}
-      <div className="absolute bottom-36 left-[250px] w-12 h-12 bg-gradient-to-b from-yellow-400 to-yellow-600 border-4 border-yellow-700 rounded-sm animate-float shadow-lg">
+      <div className="absolute bottom-36 left-[300px] w-12 h-12 bg-gradient-to-b from-yellow-400 to-yellow-600 border-4 border-yellow-700 rounded-sm animate-float shadow-lg">
         <div className="w-full h-full flex items-center justify-center text-2xl font-bold text-yellow-900">?</div>
       </div>
       
@@ -94,6 +101,6 @@ export const MarioElements = () => {
           <div className="w-10 h-8 bg-gradient-to-b from-yellow-100 to-yellow-200 rounded-b-lg border-2 border-yellow-300 shadow-lg"></div>
         </div>
       </div>
-    </>
+    </div>
   );
 };

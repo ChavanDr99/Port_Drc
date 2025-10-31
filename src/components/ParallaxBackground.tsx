@@ -2,12 +2,20 @@ import { ReactNode } from "react";
 import mountainsBg from "@/assets/mountains.png";
 import cloudImg from "@/assets/cloud.png";
 
-export const ParallaxBackground = ({ children }: { children: ReactNode }) => {
+interface ParallaxBackgroundProps {
+  children: ReactNode;
+  backgroundOffset?: number;
+}
+
+export const ParallaxBackground = ({ children, backgroundOffset = 0 }: ParallaxBackgroundProps) => {
   return (
     <div className="relative w-full h-screen overflow-hidden bg-gradient-to-b from-[hsl(var(--game-sky-start))] to-[hsl(var(--game-sky-end))]">
       {/* Clouds Layer */}
-      <div className="absolute inset-0 flex items-start pt-10 gap-32 animate-parallax-slow opacity-80">
-        {[...Array(8)].map((_, i) => (
+      <div 
+        className="absolute inset-0 flex items-start pt-10 gap-32 opacity-80 transition-transform duration-100"
+        style={{ transform: `translateX(-${backgroundOffset * 0.3}px)` }}
+      >
+        {[...Array(12)].map((_, i) => (
           <img
             key={i}
             src={cloudImg}
@@ -22,13 +30,21 @@ export const ParallaxBackground = ({ children }: { children: ReactNode }) => {
       </div>
 
       {/* Mountains Layer */}
-      <div className="absolute bottom-24 left-0 right-0 h-64 opacity-90">
-        <img
-          src={mountainsBg}
-          alt=""
-          className="h-full w-auto object-cover"
-          style={{ imageRendering: "pixelated" }}
-        />
+      <div 
+        className="absolute bottom-24 left-0 right-0 h-64 opacity-90 transition-transform duration-100"
+        style={{ transform: `translateX(-${backgroundOffset * 0.5}px)` }}
+      >
+        <div className="flex">
+          {[...Array(3)].map((_, i) => (
+            <img
+              key={i}
+              src={mountainsBg}
+              alt=""
+              className="h-64 w-auto object-cover flex-shrink-0"
+              style={{ imageRendering: "pixelated" }}
+            />
+          ))}
+        </div>
       </div>
 
       {/* Ground Layer */}

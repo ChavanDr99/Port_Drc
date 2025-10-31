@@ -12,26 +12,30 @@ const sections: Section[] = ["education", "experience", "projects", "skills"];
 
 const Index = () => {
   const [gameStarted, setGameStarted] = useState(false);
-  const [runnerPosition, setRunnerPosition] = useState(100);
+  const [runnerPosition, setRunnerPosition] = useState(150);
   const [isRunning, setIsRunning] = useState(false);
   const [currentMilestone, setCurrentMilestone] = useState(0);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [currentSection, setCurrentSection] = useState<Section>(null);
   const [gameComplete, setGameComplete] = useState(false);
+  const [backgroundOffset, setBackgroundOffset] = useState(0);
 
   useEffect(() => {
     if (!gameStarted || !isRunning) return;
 
     const runDuration = 2000; // 2 seconds
-    const startPosition = runnerPosition;
-    const endPosition = startPosition + 300;
     const startTime = Date.now();
 
     const interval = setInterval(() => {
       const elapsed = Date.now() - startTime;
       const progress = Math.min(elapsed / runDuration, 1);
       
-      setRunnerPosition(startPosition + (endPosition - startPosition) * progress);
+      // Move background instead of character going off screen
+      setBackgroundOffset((prev) => prev + 2);
+      
+      // Keep runner in a visible position (slight movement for realism)
+      const bounce = Math.sin(elapsed * 0.01) * 20;
+      setRunnerPosition(150 + bounce);
 
       if (progress >= 1) {
         setIsRunning(false);
@@ -48,7 +52,8 @@ const Index = () => {
     setGameStarted(true);
     setGameComplete(false);
     setCurrentMilestone(0);
-    setRunnerPosition(100);
+    setRunnerPosition(150);
+    setBackgroundOffset(0);
     setTimeout(() => {
       setIsRunning(true);
     }, 500);
@@ -72,21 +77,22 @@ const Index = () => {
     setGameStarted(false);
     setGameComplete(false);
     setCurrentMilestone(0);
-    setRunnerPosition(100);
+    setRunnerPosition(150);
+    setBackgroundOffset(0);
     setIsRunning(false);
     setDialogOpen(false);
     setCurrentSection(null);
   };
 
   return (
-    <ParallaxBackground>
+    <ParallaxBackground backgroundOffset={backgroundOffset}>
       {!gameStarted && <StartScreen onStart={handleStart} />}
       
       {/* Game HUD */}
       {gameStarted && !gameComplete && <GameHUD currentMilestone={currentMilestone} />}
 
       {/* Mario Elements - decorative only */}
-      {gameStarted && !gameComplete && <MarioElements />}
+      {gameStarted && !gameComplete && <MarioElements backgroundOffset={backgroundOffset} />}
 
       {/* Runner */}
       {gameStarted && !gameComplete && (
