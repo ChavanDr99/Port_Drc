@@ -80,10 +80,42 @@ export default {
             height: "0",
           },
         },
+        "run": {
+          "0%, 100%": { backgroundPosition: "0px" },
+          "50%": { backgroundPosition: "-100px" }
+        },
+        "float": {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-10px)" }
+        },
+        "slide-in": {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(0)" }
+        },
+        "bounce-in": {
+          "0%": { transform: "scale(0.3)", opacity: "0" },
+          "50%": { transform: "scale(1.05)" },
+          "70%": { transform: "scale(0.9)" },
+          "100%": { transform: "scale(1)", opacity: "1" }
+        },
+        "parallax-slow": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" }
+        },
+        "parallax-fast": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-100%)" }
+        }
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "run": "run 0.6s steps(4) infinite",
+        "float": "float 3s ease-in-out infinite",
+        "slide-in": "slide-in 0.5s ease-out",
+        "bounce-in": "bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+        "parallax-slow": "parallax-slow 60s linear infinite",
+        "parallax-fast": "parallax-fast 20s linear infinite"
       },
     },
   },
