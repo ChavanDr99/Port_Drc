@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import marioRunner from "@/assets/runner-sprite.png";
+import marioRunner from "@/assets/mario-runner.png";
 
 interface AnimatedRunnerProps {
   isRunning: boolean;
@@ -14,30 +14,30 @@ export const AnimatedRunner = ({ isRunning, position, isJumping = false }: Anima
     if (!isRunning) return;
 
     const interval = setInterval(() => {
-      setFrame((prev) => (prev + 1) % 4); // 4 frames for running animation
-    }, 120); // Smooth frame rate for fluid motion
+      setFrame((prev) => (prev + 1) % 6); // 6 frames for running animation
+    }, 100); // Smooth frame rate for fluid motion
 
     return () => clearInterval(interval);
   }, [isRunning]);
 
   return (
     <div
-      className={`absolute bottom-32 transition-all duration-100 ease-out z-20 ${isJumping ? 'animate-jump' : ''}`}
+      className={`absolute bottom-32 z-20 ${isJumping ? 'animate-jump' : ''}`}
       style={{
         left: `${position}px`,
-        width: "120px",
-        height: "120px",
+        width: "140px",
+        height: "140px",
       }}
     >
       <div
         className="w-full h-full"
         style={{
           backgroundImage: `url(${marioRunner})`,
-          backgroundSize: "400% 300%",
-          backgroundPosition: `${frame * (100 / 3)}% 0%`,
+          backgroundSize: "600% 100%",
+          backgroundPosition: `${frame * 20}% 0%`,
           imageRendering: "pixelated",
           backgroundRepeat: "no-repeat",
-          filter: "drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.5))",
+          filter: "drop-shadow(3px 5px 8px rgba(0, 0, 0, 0.6))",
         }}
       />
       {/* Character shadow */}

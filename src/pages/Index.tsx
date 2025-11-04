@@ -50,9 +50,8 @@ const Index = () => {
       // Move background instead of character going off screen
       setBackgroundOffset((prev) => prev + 3);
       
-      // Keep runner in a visible position (slight movement for realism)
-      const bounce = Math.sin(elapsed * 0.015) * 15;
-      setRunnerPosition(150 + bounce);
+      // Keep runner in a fixed visible position
+      setRunnerPosition(150);
 
       // Trigger jump at pipes (around 40% progress)
       if (progress > 0.4 && progress < 0.5 && !hasJumped) {
