@@ -104,38 +104,47 @@ export const PortfolioDialog = ({ open, onClose, section, isLastSection = false 
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-3xl max-h-[85vh] overflow-y-auto animate-bounce-in bg-gradient-to-br from-card via-card to-card/95 backdrop-blur-xl border-4 border-primary/20 shadow-2xl">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-3 text-3xl sm:text-4xl pixel-font text-primary">
-            <Icon className="w-10 h-10 text-primary animate-pulse" />
-            {data.title}
+      <DialogContent className="max-w-4xl max-h-[85vh] overflow-y-auto animate-bounce-in bg-gradient-to-br from-[hsl(35_20%_98%)] via-[hsl(35_15%_96%)] to-[hsl(35_20%_98%)] backdrop-blur-xl border-8 border-[hsl(var(--primary))] shadow-[8px_8px_0px_rgba(0,0,0,0.3)] pixel-art rounded-xl">
+        <DialogHeader className="border-b-4 border-[hsl(var(--primary))] pb-4">
+          <DialogTitle className="flex items-center gap-4 text-4xl sm:text-5xl pixel-font text-[hsl(var(--primary))]">
+            <div className="w-16 h-16 bg-gradient-to-br from-[hsl(var(--accent))] to-[hsl(43_95%_50%)] border-4 border-[hsl(43_70%_35%)] rounded-lg flex items-center justify-center animate-pulse shadow-[4px_4px_0px_rgba(0,0,0,0.3)]">
+              <Icon className="w-9 h-9 text-[hsl(43_60%_25%)]" />
+            </div>
+            {data.title.toUpperCase()}
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-6 mt-6">
+        <div className="space-y-5 mt-6 pr-2">
           {data.items.map((item, index) => (
             <div
               key={index}
-              className="p-5 rounded-xl border-4 border-primary/30 bg-gradient-to-br from-background to-background/80 hover:border-primary hover:shadow-[var(--shadow-glow)] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1"
+              className="p-6 rounded-lg border-4 border-[hsl(var(--primary))]/40 bg-gradient-to-br from-white to-[hsl(35_15%_96%)] hover:border-[hsl(var(--primary))] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 shadow-[4px_4px_0px_rgba(0,0,0,0.15)] hover:shadow-[6px_6px_0px_rgba(0,0,0,0.2)] pixel-art group"
             >
-              <div className="flex justify-between items-start mb-3 flex-wrap gap-2">
-                <h3 className="font-bold text-xl sm:text-2xl text-primary">{item.title}</h3>
-                <span className="text-sm text-primary-foreground font-bold px-3 py-1.5 bg-primary rounded-lg shadow-[var(--shadow-pixel)]">
+              <div className="flex justify-between items-start mb-4 flex-wrap gap-3">
+                <h3 className="font-bold text-2xl sm:text-3xl text-[hsl(var(--primary))] retro-font group-hover:text-[hsl(4_95%_65%)] transition-colors">
+                  {item.title}
+                </h3>
+                <span className="text-base text-white font-bold px-4 py-2 bg-gradient-to-b from-[hsl(var(--accent))] to-[hsl(43_95%_50%)] border-3 border-[hsl(43_70%_35%)] rounded-lg shadow-[3px_3px_0px_rgba(0,0,0,0.3)] pixel-font">
                   {item.period}
                 </span>
               </div>
-              <p className="text-accent font-bold mb-3 text-lg">{item.institution}</p>
-              <p className="text-foreground/90 leading-relaxed">{item.description}</p>
+              <p className="text-[hsl(var(--primary))] font-bold mb-3 text-xl retro-font flex items-center gap-2">
+                <span className="text-2xl">📍</span>
+                {item.institution}
+              </p>
+              <p className="text-foreground/90 leading-relaxed text-lg retro-font">
+                {item.description}
+              </p>
             </div>
           ))}
         </div>
 
-        <div className="flex justify-end mt-6">
+        <div className="flex justify-end mt-8 pt-4 border-t-4 border-[hsl(var(--primary))]">
           <Button
             onClick={onClose}
-            className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8 py-6 text-lg shadow-[var(--shadow-pixel)] hover:shadow-[var(--shadow-glow)] transition-all"
+            className="bg-gradient-to-b from-[hsl(142_50%_52%)] to-[hsl(142_45%_40%)] hover:from-[hsl(142_55%_60%)] hover:to-[hsl(142_50%_45%)] text-white font-bold px-10 py-7 text-2xl border-4 border-white rounded-xl shadow-[6px_6px_0px_rgba(0,0,0,0.4)] hover:shadow-[8px_8px_0px_rgba(0,0,0,0.5)] transition-all hover:scale-105 hover:-translate-y-1 active:translate-y-1 pixel-font"
           >
-            {isLastSection ? "Complete Journey 🏁" : "Continue Adventure →"}
+            {isLastSection ? "🏁 TO THE CASTLE! 🏰" : "➡️ CONTINUE ➡️"}
           </Button>
         </div>
       </DialogContent>
