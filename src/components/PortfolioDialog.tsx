@@ -9,22 +9,32 @@ interface PortfolioDialogProps {
   isLastSection?: boolean;
 }
 
+interface PortfolioItem {
+  title: string;
+  institution: string;
+  period: string;
+  description: string;
+  highlights?: string[];
+}
+
 const sectionData = {
   education: {
     icon: GraduationCap,
     title: "Education",
     items: [
       {
-        title: "Bachelor of Computer Science",
-        institution: "University Name",
-        period: "2018 - 2022",
-        description: "Graduated with honors, specialized in Software Engineering"
+        title: "B.Tech - Computer Science and Engineering",
+        institution: "Veermata Jijabai Technological Institute (VJTI)",
+        period: "2024 - 2027",
+        description: "Currently pursuing Bachelor of Technology in Computer Science and Engineering at one of Mumbai's premier technical institutes.",
+        highlights: ["Computer Science", "Software Engineering", "Mumbai, India"]
       },
       {
-        title: "Full Stack Development Certificate",
-        institution: "Online Academy",
-        period: "2022",
-        description: "Comprehensive training in modern web technologies"
+        title: "Diploma in Information Technology",
+        institution: "Government Polytechnic Mumbai",
+        period: "2021 - 2024",
+        description: "Achieved 97.17% with 3rd Rank in Diploma. Recognized among Top 35 in Maharashtra state. Built strong foundation in programming and software development.",
+        highlights: ["97.17% Score", "3rd Rank", "Top 35 in Maharashtra"]
       }
     ]
   },
@@ -33,16 +43,18 @@ const sectionData = {
     title: "Experience",
     items: [
       {
-        title: "Senior Developer",
-        institution: "Tech Company Inc.",
-        period: "2022 - Present",
-        description: "Leading development of scalable web applications, mentoring junior developers"
+        title: "Software Developer Intern",
+        institution: "Siemens Ltd",
+        period: "Jan 2024 - Aug 2024",
+        description: "Developed automated data management systems for Strategic Product Management division using Python, MSSQL, Docker, and MERN stack. Built PyQt5 desktop tool for automated report generation. Enhanced database performance and delivered production-ready applications supporting 500+ employees.",
+        highlights: ["Python", "MSSQL", "Docker", "MERN Stack", "PyQt5"]
       },
       {
-        title: "Junior Developer",
-        institution: "StartUp Co.",
-        period: "2021 - 2022",
-        description: "Built responsive web applications using React and Node.js"
+        title: "Software Engineer",
+        institution: "Softel Technologies Inc.",
+        period: "Dec 2023 - Jan 2024",
+        description: "Delivered user interfaces and core functionality for SolarWinds project. Enhanced application stability, performance, and security. Collaborated with team members and clients for smooth project delivery and post-deployment support.",
+        highlights: ["UI/UX Development", "Performance Optimization", "Client Collaboration"]
       }
     ]
   },
@@ -51,46 +63,52 @@ const sectionData = {
     title: "Projects",
     items: [
       {
-        title: "E-Commerce Platform",
-        institution: "Personal Project",
-        period: "2024",
-        description: "Full-stack e-commerce solution with payment integration and admin panel"
+        title: "MindSpring AI: Unified AI Hub",
+        institution: "Spring Boot, Spring AI, React.js, Tailwind CSS",
+        period: "Mar 2025 - Jun 2025",
+        description: "AI-powered platform offering conversational intelligence, generative image synthesis, dynamic recipe recommendations, and automated audio transcription. Integrated Ollama, OpenAI, Stable Diffusion, and Whisper for multi-model inference with responsive React + Tailwind UI.",
+        highlights: ["Spring Boot", "Spring AI", "OpenAI", "React.js"]
       },
       {
-        title: "Task Management App",
-        institution: "Open Source",
-        period: "2023",
-        description: "Collaborative task management tool with real-time updates"
+        title: "StudyBuddy: AI Learning Assistant",
+        institution: "Electron, Next.js, Ollama, OpenAI, DeepSeek",
+        period: "Sep 2024 - Nov 2024",
+        description: "Cross-platform desktop tutor using Electron and Next.js. Implemented RAG-based learning assistance with smart search, real-time source parsing, and persistent local sessions. Privacy-first design enabling offline learning without API costs.",
+        highlights: ["Electron", "Next.js", "RAG", "Privacy-First"]
       },
       {
-        title: "Portfolio Website",
-        institution: "Freelance",
-        period: "2023",
-        description: "Modern portfolio website with game-style interactions"
+        title: "CodeMaster Online Compiler",
+        institution: "React.js, Node.js, MongoDB, Firebase",
+        period: "Jan 2024 - 2025",
+        description: "Multi-language online compiler supporting C++, Java, Python, and C with real-time execution. Designed 150+ practice problems with structured learning paths and student QA forum. Implemented progress tracking, analytics, and verifiable certification system.",
+        highlights: ["Multi-Language Compiler", "150+ Problems", "Certification System"]
       }
     ]
   },
   skills: {
     icon: Award,
-    title: "Skills",
+    title: "Skills & Achievements",
     items: [
       {
-        title: "Frontend Development",
-        institution: "React, TypeScript, Tailwind CSS",
+        title: "Programming Languages",
+        institution: "Java, JavaScript, HTML/CSS, SQL",
         period: "Expert Level",
-        description: "Building responsive and performant user interfaces"
+        description: "Proficient in multiple programming languages with strong problem-solving skills. Solved 800+ questions on LeetCode, CodeChef, and Codeforces. Contest rating: 1050 at Codeforces and 2 Star at CodeChef.",
+        highlights: ["Java", "JavaScript", "SQL", "800+ Problems Solved"]
       },
       {
-        title: "Backend Development",
-        institution: "Node.js, PostgreSQL, REST APIs",
+        title: "Frameworks & Technologies",
+        institution: "Spring Boot, React.js, Node.js, Tailwind CSS",
         period: "Advanced Level",
-        description: "Designing scalable backend architectures"
+        description: "Full-stack development with modern frameworks and technologies. Experience with MySQL, MSSQL, MongoDB, Firebase. Built scalable applications with Spring Boot, Spring AI, and React ecosystem.",
+        highlights: ["Spring Boot", "React", "Node.js", "MongoDB"]
       },
       {
-        title: "Tools & DevOps",
-        institution: "Git, Docker, CI/CD",
+        title: "Tools & Leadership",
+        institution: "Docker, GitHub, Postman, VSCode, IntelliJ IDEA",
         period: "Proficient",
-        description: "Modern development workflow and deployment"
+        description: "Founding Member of Hostel Developers Collective - established and mentored 50+ member coding community. 3 systems in active production (supporting 700+ users). Runner-up in Open Source Odyssey 2025 at VJTI.",
+        highlights: ["Docker", "Git", "Leadership", "Open Source"]
       }
     ]
   }
@@ -132,9 +150,21 @@ export const PortfolioDialog = ({ open, onClose, section, isLastSection = false 
                 <span className="text-2xl">📍</span>
                 {item.institution}
               </p>
-              <p className="text-foreground/90 leading-relaxed text-lg retro-font">
+              <p className="text-foreground/90 leading-relaxed text-lg retro-font mb-3">
                 {item.description}
               </p>
+              {item.highlights && (
+                <div className="flex flex-wrap gap-2 mt-3">
+                  {item.highlights.map((highlight, idx) => (
+                    <span
+                      key={idx}
+                      className="px-3 py-1 text-sm font-bold bg-[hsl(var(--accent))]/20 text-[hsl(var(--primary))] border-2 border-[hsl(var(--primary))]/30 rounded-md pixel-font"
+                    >
+                      {highlight}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>

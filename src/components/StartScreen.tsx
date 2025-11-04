@@ -13,19 +13,22 @@ export const StartScreen = ({ onStart }: StartScreenProps) => {
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-primary pixel-font leading-relaxed" style={{
             textShadow: "4px 4px 0px hsl(var(--foreground) / 0.3)"
           }}>
-            PORTFOLIO
+            DIPESH CHAVAN
           </h1>
-          <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-destructive pixel-font">
-            PLAYER 1
+          <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-destructive pixel-font">
+            SOFTWARE DEVELOPER QUEST
           </div>
         </div>
 
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 text-foreground">
-            Interactive Portfolio Experience
+        <div className="max-w-2xl mx-auto space-y-3">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground pixel-font">
+            🎮 PRESS START 🎮
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-foreground/80">
-            Embark on a journey through my professional experience
+          <p className="text-base sm:text-lg text-foreground/90 retro-font">
+            B.Tech CSE Student | Full-Stack Developer | AI Enthusiast
+          </p>
+          <p className="text-sm sm:text-base text-foreground/70 retro-font">
+            Run through 4 worlds of Education, Experience, Projects & Skills
           </p>
         </div>
 
@@ -41,7 +44,7 @@ export const StartScreen = ({ onStart }: StartScreenProps) => {
           <Button
             size="lg"
             className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold px-6 sm:px-8 py-5 sm:py-6 text-lg sm:text-xl border-4 border-foreground shadow-[var(--shadow-pixel)] hover:shadow-[var(--shadow-glow)] transition-all hover:scale-105"
-            onClick={() => window.location.href = 'mailto:your.email@example.com'}
+            onClick={() => window.location.href = 'mailto:drchavan_b23@ce.vjti.ac.in'}
           >
             <Mail className="mr-2 w-5 h-5 sm:w-6 sm:h-6" />
             CONTACT
