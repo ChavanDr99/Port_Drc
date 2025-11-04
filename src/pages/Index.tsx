@@ -211,11 +211,11 @@ const Index = () => {
                 <span>⭐</span>
               </div>
               <div className="space-y-3 mt-6">
-                <p className="text-2xl sm:text-3xl text-foreground retro-font font-bold">
+                <p className="text-2xl sm:text-3xl  text-gray-200 font-bold">
                   Thank You Mario!
                 </p>
-                <p className="text-xl sm:text-2xl text-foreground/80 retro-font">
-                  Your journey has been saved! 💾
+                <p className="text-xl sm:text-2xl  text-gray-400 ">
+                  Your journey has been saved!
                 </p>
                 <div className="text-3xl font-bold text-[hsl(var(--accent))] pixel-font mt-4">
                   COINS: {coinCount} × 💰

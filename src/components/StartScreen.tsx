@@ -41,14 +41,14 @@ export const StartScreen = ({ onStart }: StartScreenProps) => {
             <Play className="mr-2 w-5 h-5 sm:w-6 sm:h-6" />
             START GAME
           </Button>
-          <Button
+          {/* <Button
             size="lg"
             className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold px-6 sm:px-8 py-5 sm:py-6 text-lg sm:text-xl border-4 border-foreground shadow-[var(--shadow-pixel)] hover:shadow-[var(--shadow-glow)] transition-all hover:scale-105"
             onClick={() => window.location.href = 'mailto:drchavan_b23@ce.vjti.ac.in'}
           >
             <Mail className="mr-2 w-5 h-5 sm:w-6 sm:h-6" />
             CONTACT
-          </Button>
+          </Button> */}
         </div>
       </div>
     </div>
