@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import marioRunner from "@/assets/mario-runner.png";
+import marioRunner from "@/assets/mario-runner-transparent.png";
 
 interface AnimatedRunnerProps {
   isRunning: boolean;
@@ -14,7 +14,7 @@ export const AnimatedRunner = ({ isRunning, position, isJumping = false }: Anima
     if (!isRunning) return;
 
     const interval = setInterval(() => {
-      setFrame((prev) => (prev + 1) % 6); // 6 frames for running animation
+      setFrame((prev) => (prev + 1) % 4); // 4 frames for running animation
     }, 100); // Smooth frame rate for fluid motion
 
     return () => clearInterval(interval);
@@ -33,8 +33,8 @@ export const AnimatedRunner = ({ isRunning, position, isJumping = false }: Anima
         className="w-full h-full"
         style={{
           backgroundImage: `url(${marioRunner})`,
-          backgroundSize: "600% 100%",
-          backgroundPosition: `${frame * 20}% 0%`,
+          backgroundSize: "400% 100%",
+          backgroundPosition: `${frame * (100 / 3)}% 0%`,
           imageRendering: "pixelated",
           backgroundRepeat: "no-repeat",
           filter: "drop-shadow(3px 5px 8px rgba(0, 0, 0, 0.6))",
