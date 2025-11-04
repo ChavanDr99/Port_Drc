@@ -6,9 +6,9 @@ import { StartScreen } from "@/components/StartScreen";
 import { GameHUD } from "@/components/GameHUD";
 import { MarioElements } from "@/components/MarioElements";
 
-type Section = "education" | "experience" | "projects" | "skills" | null;
+type Section = "education" | "skills" | "experience" | "projects" | "achievements" | "contact" | null;
 
-const sections: Section[] = ["education", "experience", "projects", "skills"];
+const sections: Section[] = ["education", "skills", "experience", "projects", "achievements", "contact"];
 
 const Index = () => {
   const [gameStarted, setGameStarted] = useState(false);
@@ -116,7 +116,7 @@ const Index = () => {
   };
 
   return (
-    <ParallaxBackground backgroundOffset={backgroundOffset}>
+    <ParallaxBackground backgroundOffset={backgroundOffset} currentWorld={currentMilestone}>
       {!gameStarted && <StartScreen onStart={handleStart} />}
       
       {/* Game HUD with coin counter */}

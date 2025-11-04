@@ -1,27 +1,41 @@
 import { ReactNode } from "react";
-import marioBg from "@/assets/mario-background.png";
-import groundTiles from "@/assets/ground-tiles.png";
+import worldBgLoop from "@/assets/world-background-loop.png";
+import groundSeamless from "@/assets/ground-seamless.png";
 
 interface ParallaxBackgroundProps {
   children: ReactNode;
   backgroundOffset?: number;
+  currentWorld?: number;
 }
 
-export const ParallaxBackground = ({ children, backgroundOffset = 0 }: ParallaxBackgroundProps) => {
+export const ParallaxBackground = ({ children, backgroundOffset = 0, currentWorld = 0 }: ParallaxBackgroundProps) => {
+  // World themes with gradient colors
+  const worldThemes = [
+    { name: "Education", gradient: "from-[hsl(200_85%_75%)] via-[hsl(194_85%_80%)] to-[hsl(var(--game-sky-end))]" }, // Bright sky
+    { name: "Skills", gradient: "from-[hsl(280_65%_65%)] via-[hsl(270_70%_70%)] to-[hsl(260_75%_75%)]" }, // Purple cave
+    { name: "Experience", gradient: "from-[hsl(40_85%_75%)] via-[hsl(35_80%_65%)] to-[hsl(30_75%_60%)]" }, // Desert sunset
+    { name: "Projects", gradient: "from-[hsl(200_75%_85%)] via-[hsl(210_80%_90%)] to-[hsl(220_85%_95%)]" }, // Snowy bright
+    { name: "Achievements", gradient: "from-[hsl(280_50%_55%)] via-[hsl(260_60%_50%)] to-[hsl(240_70%_45%)]" }, // Castle twilight
+    { name: "Contact", gradient: "from-[hsl(220_60%_25%)] via-[hsl(230_70%_20%)] to-[hsl(240_80%_15%)]" } // Night sky
+  ];
+  
+  const currentTheme = worldThemes[currentWorld] || worldThemes[0];
+  
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-gradient-to-b from-[hsl(var(--game-sky-start))] via-[hsl(194_85%_80%)] to-[hsl(var(--game-sky-end))]">
+    <div className={`relative w-full h-screen overflow-hidden bg-gradient-to-b ${currentTheme.gradient} transition-all duration-1000`}>
       
-      {/* Far Background - Mountains and sky */}
+      {/* Seamless looping background - Mountains and hills */}
       <div 
-        className="absolute inset-0 transition-transform duration-100"
-        style={{ transform: `translateX(-${backgroundOffset * 0.15}px)` }}
-      >
-        <img 
-          src={marioBg} 
-          alt="" 
-          className="w-full h-full object-cover pixel-art opacity-70"
-        />
-      </div>
+        className="absolute inset-0 transition-all duration-1000"
+        style={{ 
+          backgroundImage: `url(${worldBgLoop})`,
+          backgroundRepeat: 'repeat-x',
+          backgroundSize: 'auto 100%',
+          backgroundPosition: `${-backgroundOffset * 0.2}px 0`,
+          imageRendering: 'pixelated',
+          opacity: 0.85
+        }}
+      />
 
       {/* Clouds Layer - Multiple sizes */}
       <div 
@@ -71,27 +85,18 @@ export const ParallaxBackground = ({ children, backgroundOffset = 0 }: ParallaxB
         </div>
       </div>
 
-      {/* Ground Layer - Pixel brick pattern */}
+      {/* Seamless Ground Layer - Extends infinitely */}
       <div 
-        className="absolute bottom-0 left-0 right-0 h-24 border-t-4 border-[hsl(var(--game-ground-dark))]"
+        className="absolute bottom-0 left-0 right-0 h-28 border-t-4 border-black"
         style={{
-          backgroundImage: `url(${groundTiles})`,
+          backgroundImage: `url(${groundSeamless})`,
           backgroundRepeat: 'repeat-x',
           backgroundSize: 'auto 100%',
           backgroundPosition: `${-backgroundOffset}px 0`,
           imageRendering: 'pixelated',
-          boxShadow: 'inset 0 8px 12px rgba(0,0,0,0.2)',
+          boxShadow: 'inset 0 10px 16px rgba(0,0,0,0.4)',
         }}
-      >
-        {/* Ground detail lines */}
-        <div className="h-full w-full" style={{
-          backgroundImage: `repeating-linear-gradient(90deg, 
-            transparent 0px, 
-            transparent 31px, 
-            hsl(var(--game-ground-dark)) 31px, 
-            hsl(var(--game-ground-dark)) 33px)`,
-        }} />
-      </div>
+      />
 
       {/* Content */}
       <div className="relative z-10 h-full">

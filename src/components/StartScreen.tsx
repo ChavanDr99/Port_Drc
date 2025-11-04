@@ -28,7 +28,7 @@ export const StartScreen = ({ onStart }: StartScreenProps) => {
             B.Tech CSE Student | Full-Stack Developer | AI Enthusiast
           </p>
           <p className="text-sm sm:text-base text-foreground/70 retro-font">
-            Run through 4 worlds of Education, Experience, Projects & Skills
+            Run through 6 worlds: Education, Skills, Experience, Projects, Achievements & Contact
           </p>
         </div>
 

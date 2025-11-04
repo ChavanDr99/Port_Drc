@@ -1,4 +1,4 @@
-import { GraduationCap, Briefcase, Code, Award } from "lucide-react";
+import { GraduationCap, Briefcase, Code, Award, Trophy, Mail } from "lucide-react";
 
 interface GameHUDProps {
   currentMilestone: number;
@@ -6,9 +6,11 @@ interface GameHUDProps {
 
 const sections = [
   { icon: GraduationCap, label: "Education", color: "text-blue-500" },
+  { icon: Award, label: "Skills", color: "text-yellow-500" },
   { icon: Briefcase, label: "Experience", color: "text-green-500" },
   { icon: Code, label: "Projects", color: "text-purple-500" },
-  { icon: Award, label: "Skills", color: "text-yellow-500" },
+  { icon: Trophy, label: "Achievements", color: "text-orange-500" },
+  { icon: Mail, label: "Contact", color: "text-pink-500" },
 ];
 
 export const GameHUD = ({ currentMilestone }: GameHUDProps) => {

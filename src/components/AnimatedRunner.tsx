@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import marioRunner from "@/assets/mario-runner.png";
+import marioRunner from "@/assets/mario-runner-transparent.png";
 
 interface AnimatedRunnerProps {
   isRunning: boolean;
@@ -25,19 +25,19 @@ export const AnimatedRunner = ({ isRunning, position, isJumping = false }: Anima
       className={`absolute bottom-32 transition-all duration-100 ease-out z-20 ${isJumping ? 'animate-jump' : ''}`}
       style={{
         left: `${position}px`,
-        width: "96px",
-        height: "96px",
-        filter: "drop-shadow(3px 5px 8px rgba(0, 0, 0, 0.4))",
+        width: "80px",
+        height: "80px",
+        filter: "drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.5))",
       }}
     >
       <div
-        className="w-full h-full pixel-art"
+        className="w-full h-full"
         style={{
           backgroundImage: `url(${marioRunner})`,
-          backgroundSize: "600% 100%",
-          backgroundPosition: `${frame * (100/6)}% 0%`,
+          backgroundSize: "400% 100%",
+          backgroundPosition: `${frame * (100/4)}% 0%`,
           imageRendering: "pixelated",
-          transform: isRunning ? "scaleX(1)" : "scaleX(1)",
+          backgroundRepeat: "no-repeat",
         }}
       />
       {/* Character shadow */}

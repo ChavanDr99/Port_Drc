@@ -109,6 +109,36 @@ export default {
         "spin-slow": {
           "0%": { transform: "rotateY(0deg)" },
           "100%": { transform: "rotateY(360deg)" }
+        },
+        "jump": {
+          "0%": { transform: "translateY(0)" },
+          "30%": { transform: "translateY(-80px)" },
+          "50%": { transform: "translateY(-100px)" },
+          "70%": { transform: "translateY(-80px)" },
+          "100%": { transform: "translateY(0)" }
+        },
+        "coin-collect": {
+          "0%": { transform: "translateY(0) scale(1)", opacity: "1" },
+          "50%": { transform: "translateY(-40px) scale(1.2)", opacity: "0.8" },
+          "100%": { transform: "translateY(-80px) scale(0)", opacity: "0" }
+        },
+        "level-complete": {
+          "0%": { transform: "scale(0) rotate(-180deg)", opacity: "0" },
+          "60%": { transform: "scale(1.2) rotate(10deg)", opacity: "1" },
+          "80%": { transform: "scale(0.9) rotate(-5deg)" },
+          "100%": { transform: "scale(1) rotate(0deg)", opacity: "1" }
+        },
+        "flag-raise": {
+          "0%": { transform: "translateY(100%)" },
+          "100%": { transform: "translateY(0)" }
+        },
+        "block-hit": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-8px)" }
+        },
+        "pulse-glow": {
+          "0%, 100%": { boxShadow: "0 0 20px hsl(var(--primary) / 0.5)" },
+          "50%": { boxShadow: "0 0 40px hsl(var(--primary) / 0.8)" }
         }
       },
       animation: {
@@ -120,7 +150,13 @@ export default {
         "bounce-in": "bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
         "parallax-slow": "parallax-slow 60s linear infinite",
         "parallax-fast": "parallax-fast 20s linear infinite",
-        "spin-slow": "spin-slow 3s linear infinite"
+        "spin-slow": "spin-slow 3s linear infinite",
+        "jump": "jump 0.6s ease-in-out",
+        "coin-collect": "coin-collect 0.5s ease-out forwards",
+        "level-complete": "level-complete 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+        "flag-raise": "flag-raise 2s ease-out",
+        "block-hit": "block-hit 0.3s ease-out",
+        "pulse-glow": "pulse-glow 2s ease-in-out infinite"
       },
     },
   },

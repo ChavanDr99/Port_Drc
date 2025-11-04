@@ -1,11 +1,11 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { GraduationCap, Briefcase, Code, Award } from "lucide-react";
+import { GraduationCap, Briefcase, Code, Award, Trophy, Mail } from "lucide-react";
 
 interface PortfolioDialogProps {
   open: boolean;
   onClose: () => void;
-  section: "education" | "experience" | "projects" | "skills" | null;
+  section: "education" | "skills" | "experience" | "projects" | "achievements" | "contact" | null;
   isLastSection?: boolean;
 }
 
@@ -35,6 +35,33 @@ const sectionData = {
         period: "2021 - 2024",
         description: "Achieved 97.17% with 3rd Rank in Diploma. Recognized among Top 35 in Maharashtra state. Built strong foundation in programming and software development.",
         highlights: ["97.17% Score", "3rd Rank", "Top 35 in Maharashtra"]
+      }
+    ]
+  },
+  skills: {
+    icon: Award,
+    title: "Technical Skills",
+    items: [
+      {
+        title: "Programming Languages",
+        institution: "Java, JavaScript, HTML/CSS, SQL",
+        period: "Expert Level",
+        description: "Proficient in multiple programming languages with strong problem-solving skills. Solved 800+ questions on LeetCode, CodeChef, and Codeforces. Contest rating: 1050 at Codeforces and 2 Star at CodeChef.",
+        highlights: ["Java", "JavaScript", "SQL", "800+ Problems Solved"]
+      },
+      {
+        title: "Frameworks & Technologies",
+        institution: "Spring Boot, React.js, Node.js, Tailwind CSS",
+        period: "Advanced Level",
+        description: "Full-stack development with modern frameworks and technologies. Experience with MySQL, MSSQL, MongoDB, Firebase. Built scalable applications with Spring Boot, Spring AI, and React ecosystem.",
+        highlights: ["Spring Boot", "React", "Node.js", "MongoDB"]
+      },
+      {
+        title: "Tools & Development",
+        institution: "Docker, GitHub, Postman, VSCode, IntelliJ IDEA",
+        period: "Proficient",
+        description: "Experienced with containerization, version control, API testing, and modern development environments. Focus on writing clean, maintainable code with best practices.",
+        highlights: ["Docker", "Git", "REST APIs", "DevOps"]
       }
     ]
   },
@@ -85,30 +112,57 @@ const sectionData = {
       }
     ]
   },
-  skills: {
-    icon: Award,
-    title: "Skills & Achievements",
+  achievements: {
+    icon: Trophy,
+    title: "Achievements",
     items: [
       {
-        title: "Programming Languages",
-        institution: "Java, JavaScript, HTML/CSS, SQL",
-        period: "Expert Level",
-        description: "Proficient in multiple programming languages with strong problem-solving skills. Solved 800+ questions on LeetCode, CodeChef, and Codeforces. Contest rating: 1050 at Codeforces and 2 Star at CodeChef.",
-        highlights: ["Java", "JavaScript", "SQL", "800+ Problems Solved"]
+        title: "Academic Excellence",
+        institution: "Government Polytechnic Mumbai",
+        period: "2021 - 2024",
+        description: "Achieved 97.17% in Diploma with 3rd Rank. Recognized among Top 35 students in Maharashtra state. Demonstrated consistent academic excellence and dedication to learning.",
+        highlights: ["97.17% Score", "3rd Rank", "Top 35 Maharashtra"]
       },
       {
-        title: "Frameworks & Technologies",
-        institution: "Spring Boot, React.js, Node.js, Tailwind CSS",
-        period: "Advanced Level",
-        description: "Full-stack development with modern frameworks and technologies. Experience with MySQL, MSSQL, MongoDB, Firebase. Built scalable applications with Spring Boot, Spring AI, and React ecosystem.",
-        highlights: ["Spring Boot", "React", "Node.js", "MongoDB"]
+        title: "Community Leadership",
+        institution: "Hostel Developers Collective - VJTI",
+        period: "2024 - Present",
+        description: "Founding Member of Hostel Developers Collective. Established and mentored 50+ member coding community. Led development of 3 production systems supporting 700+ users.",
+        highlights: ["50+ Members", "3 Production Systems", "700+ Users"]
       },
       {
-        title: "Tools & Leadership",
-        institution: "Docker, GitHub, Postman, VSCode, IntelliJ IDEA",
-        period: "Proficient",
-        description: "Founding Member of Hostel Developers Collective - established and mentored 50+ member coding community. 3 systems in active production (supporting 700+ users). Runner-up in Open Source Odyssey 2025 at VJTI.",
-        highlights: ["Docker", "Git", "Leadership", "Open Source"]
+        title: "Competitive Programming",
+        institution: "LeetCode, CodeChef, Codeforces",
+        period: "Ongoing",
+        description: "Solved 800+ coding problems across multiple platforms. Achieved 1050 rating at Codeforces and 2 Star rating at CodeChef. Runner-up in Open Source Odyssey 2025 at VJTI.",
+        highlights: ["800+ Problems", "Codeforces 1050", "2 Star CodeChef"]
+      }
+    ]
+  },
+  contact: {
+    icon: Mail,
+    title: "Contact Me",
+    items: [
+      {
+        title: "Let's Connect!",
+        institution: "Available for opportunities and collaboration",
+        period: "Always Open",
+        description: "I'm always interested in hearing about new opportunities, collaborations, or just connecting with fellow developers. Feel free to reach out through any of the channels below!",
+        highlights: ["Open to Opportunities", "Available for Freelance", "Happy to Network"]
+      },
+      {
+        title: "Email",
+        institution: "drchavan_b23@ce.vjti.ac.in",
+        period: "Primary Contact",
+        description: "Best way to reach me for professional inquiries, project collaborations, or job opportunities. I typically respond within 24 hours.",
+        highlights: ["Professional Inquiries", "Quick Response"]
+      },
+      {
+        title: "Social & Professional",
+        institution: "GitHub • LinkedIn • Portfolio",
+        period: "Connect Online",
+        description: "Check out my GitHub for open-source contributions and projects. Connect on LinkedIn for professional networking. Visit my portfolio for more detailed information about my work.",
+        highlights: ["GitHub", "LinkedIn", "Portfolio Website"]
       }
     ]
   }
