@@ -93,6 +93,9 @@ const Index = () => {
   const handleDialogClose = () => {
     setDialogOpen(false);
     setCurrentSection(null);
+    
+    // Award coins for completing the world
+    setCoinCount(prev => prev + 10);
 
     if (currentMilestone < sections.length - 1) {
       setTimeout(() => {
@@ -113,6 +116,8 @@ const Index = () => {
     setIsRunning(false);
     setDialogOpen(false);
     setCurrentSection(null);
+    setCoinCount(0);
+    setCollectedCoins(new Set());
   };
 
   return (
